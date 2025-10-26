@@ -1,7 +1,15 @@
 from cliente import Cliente
 from item import Item
+from pedido.pedido_retirada import PedidoRetirada
+from pedido.pedido_delivery import PedidoDelivery
 
 cliente = Cliente("Laís", "Alura")
 item_um = Item("Pizza", 30.0)
 item_dois = Item("Refrigerante", 5.0)
-print(f"Item: {item_um.nome}, Preço: {item_um.preco}")
+itens = [item_um, item_dois]
+
+taxa_entrega = 10.0
+pedido_retirada = PedidoRetirada(cliente, itens)
+pedido_delivery = PedidoDelivery(cliente, itens, taxa_entrega)
+print(f'Preço do pedido retirada: {pedido_retirada.calcular_total():.2f}')
+print(f'Preço do pedido delivery: {pedido_delivery.calcular_total():.2f}')
